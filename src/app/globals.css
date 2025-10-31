@@ -1,15 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f6f0;
+  --foreground: #1f2937;
+  --brand-gold: #f2bd35;
+  --brand-gold-100: rgba(242, 189, 53, 0.1);
+  --brand-gold-200: rgba(242, 189, 53, 0.2);
+  --muted-600: #4b5563;
+  --muted-700: #6b7280;
+  --muted-300: #d1d5db;
+  --surface: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +29,14 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Soft vignette/glow background to match Figma */
+.bg-landing {
+  background:
+    radial-gradient(60% 50% at 50% 8%, rgba(242, 189, 53, 0.10) 0%, rgba(242, 189, 53, 0.00) 55%),
+    radial-gradient(30% 25% at 8% 55%, rgba(31, 41, 55, 0.04) 0%, rgba(31, 41, 55, 0.00) 70%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(255, 255, 255, 0.65) 92%, rgba(255, 255, 255, 1) 100%),
+    var(--background);
 }
